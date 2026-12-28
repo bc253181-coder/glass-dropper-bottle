@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玻璃滴管瓶：用代码做的 3D 产品展示</title>
+<meta name="description" content="一个开源的 3D 产品展示样片：瓶子、液体和灯光都用 Python 在 Blender 里建出来。拖动可以旋转，瓶身文字可以换成你的品牌。">
+<meta name="theme-color" content="#9ab4ae">
+<meta property="og:type" content="website">
+<meta property="og:title" content="玻璃滴管瓶：用代码做的 3D 产品展示">
+<meta property="og:description" content="拖动可以旋转，瓶身文字可以换成你的品牌。源码开放。">
+<meta property="og:url" content="https://bc253181-coder.github.io/glass-dropper-bottle/">
+<meta property="og:image" content="https://bc253181-coder.github.io/glass-dropper-bottle/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav wrap">
+  <a class="mark" href="#main">玻璃滴管瓶</a>
+  <nav aria-label="页面导航">
+    <a href="#stills">静帧</a>
+    <a href="#use">换成你的品牌</a>
+    <a href="https://github.com/bc253181-coder/glass-dropper-bottle">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="copy">
+      <h1>用代码做出来的<br>玻璃瓶产品展示</h1>
+      <p>瓶子、液体和灯光都用 Python 在 Blender 里建成，没有实拍照片。左右拖动瓶子，转一圈看看玻璃和文字。</p>
+      <div class="acts">
+        <a class="btn solid" href="glass-dropper-bottle.mp4" download>下载 5 秒短片</a>
+        <a class="btn line" href="https://github.com/bc253181-coder/glass-dropper-bottle">查看源码</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="spin" id="spin" role="slider" tabindex="0" aria-label="旋转瓶子" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="正面">
+        <canvas id="view" width="720" height="1280" aria-hidden="true"></canvas>
+        <noscript><img src="frames/000.webp" alt="装着琥珀色精华液的玻璃滴管瓶"></noscript>
+      </div>
+      <button class="play" id="play" type="button">暂停旋转</button>
+    </div>
+  </section>
+
+  <section class="stills" id="stills">
+    <div class="wrap">
+      <h2>开盖、正面和俯视</h2>
+      <div class="grid">
+        <a class="big" href="img/open.jpg"><img src="img/open.webp" width="1200" height="1500" loading="lazy" alt="滴管提到瓶口上方，尖端挂着一滴精华液"></a>
+        <a href="img/front.jpg"><img src="img/front.webp" width="1200" height="1500" loading="lazy" alt="滴管瓶正面，瓶身印着 YOUR BRAND 和精华液"></a>
+        <a href="img/angle.jpg"><img src="img/angle.webp" width="1200" height="1500" loading="lazy" alt="从斜上方看滴管瓶，能看到琥珀色的液面"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="use" id="use">
+    <div class="wrap two">
+      <div>
+        <h2>把瓶身文字换成你的品牌</h2>
+        <p class="lead">需要 Blender 4.2、Python 和一块 NVIDIA 显卡。配图里的“你的品牌”就是用第一条命令换上去的。</p>
+        <ol>
+          <li><h3>写上品牌和品名</h3><div class="code"><pre tabindex="0"><code>python src/label.py --brand 你的 品牌 --name 护发精油 --sub "HAIR OIL"</code></pre><button type="button" class="copybtn">复制</button></div></li>
+          <li><h3>出一张正面图，约半分钟</h3><div class="code"><pre tabindex="0"><code>blender -b -P src/scene.py -- front</code></pre><button type="button" class="copybtn">复制</button></div></li>
+          <li><h3>出整段旋转短片，约 14 分钟</h3><div class="code"><pre tabindex="0"><code>blender -b -P src/scene.py -- video</code></pre><button type="button" class="copybtn">复制</button></div></li>
+        </ol>
+        <p class="note">时间是在 RTX 4070 笔记本上实测的。</p>
+      </div>
+      <img class="swap" src="img/swap.webp" width="1200" height="1500" loading="lazy" alt="同一个瓶子，瓶身文字换成了“你的品牌 护发精油”">
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>瓶子和品牌都是虚构的样品，不是在售商品。代码由 Claude 协助编写，画面由 Blender 渲染。</p>
+    <p>代码用 <a href="https://github.com/bc253181-coder/glass-dropper-bottle/blob/main/LICENSE">MIT 许可</a>，图片和短片用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>，字体是<a href="fonts/OFL.txt">思源宋体和思源黑体（OFL）</a>。</p>
+  </div>
+</footer>
+<script src="spin.js"></script>
+</body>
+</html>
